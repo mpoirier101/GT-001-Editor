@@ -10,6 +10,10 @@
         <SolidColorBrush x:Key="AccentBrush" Color="#2F86FF" />
         <SolidColorBrush x:Key="WarmBrush" Color="#F7B64D" />
         <SolidColorBrush x:Key="MutedTextBrush" Color="#AEB9C8" />
+        <SolidColorBrush x:Key="DropdownBackground" Color="#F2F5FA" />
+        <SolidColorBrush x:Key="DropdownForeground" Color="#142236" />
+        <SolidColorBrush x:Key="DropdownHighlight" Color="#C6DDFB" />
+        <SolidColorBrush x:Key="DropdownBorder" Color="#7C93AE" />
 
         <Style TargetType="Button">
             <Setter Property="Foreground" Value="White" />
@@ -21,12 +25,42 @@
         </Style>
 
         <Style TargetType="ComboBox">
-            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="MinHeight" Value="28" />
             <Setter Property="Margin" Value="4" />
+            <Setter Property="Background" Value="{StaticResource DropdownBackground}" />
+            <Setter Property="Foreground" Value="{StaticResource DropdownForeground}" />
+            <Setter Property="BorderBrush" Value="{StaticResource DropdownBorder}" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
 
-        <Style TargetType="TextBlock">
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="{StaticResource DropdownBackground}" />
+            <Setter Property="Foreground" Value="{StaticResource DropdownForeground}" />
+            <Setter Property="Padding" Value="6,2" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Style.Triggers>
+                <Trigger Property="IsHighlighted" Value="True">
+                    <Setter Property="Background" Value="{StaticResource DropdownHighlight}" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource DropdownHighlight}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="ListBoxItem">
             <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="4,1" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3B5678" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+                </Trigger>
+            </Style.Triggers>
         </Style>
     </Application.Resources>
 </Application>

@@ -4,7 +4,7 @@ Thanks for taking a look at GT-001 Editor.
 
 ## Development Setup
 
-Use the standard .NET 8 SDK on Windows:
+Use the standard .NET 10 SDK on Windows:
 
 ```powershell
 dotnet restore GT001.Editor.sln --configfile NuGet.Config

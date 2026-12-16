@@ -2059,7 +2059,7 @@ public partial class MainWindow : Window
         if (typeState is not null && typeState.Definition.Options is { Count: > 0 } options)
         {
             HeaderTypeComboBox.Tag = typeState.Definition;
-            HeaderTypeComboBox.ItemsSource = SortParameterOptions(FilterParameterOptions(typeState.Definition, options));
+            HeaderTypeComboBox.ItemsSource = FilterParameterOptions(typeState.Definition, options);
             HeaderTypeComboBox.SelectedValue = typeState.Value;
             HeaderTypeComboBox.SelectionChanged += HeaderTypeComboBox_SelectionChanged;
             HeaderTypePanel.Visibility = Visibility.Visible;
@@ -2124,22 +2124,30 @@ public partial class MainWindow : Window
             && definition.DisplayName.Equals("On/Off", StringComparison.OrdinalIgnoreCase);
 
     private static bool IsPrimaryTypeParameter(ParameterDefinition definition)
-        => definition.Kind == ParameterValueKind.Enum
-            && definition.DisplayName is "Type" or "FX Type";
+    {
+        if (definition.Kind != ParameterValueKind.Enum)
+        {
+            return false;
+        }
+
+        if (definition.DisplayName == "FX Type")
+        {
+            return true;
+        }
+
+        // FX blocks already have an FX Type selector in the header. A second "Type"
+        // inside an FX block belongs to the selected effect and must stay in the panel.
+        return definition.DisplayName == "Type" && definition.Block is not ("FX1" or "FX2");
+    }
 
     private static bool IsHeaderParameter(ParameterDefinition definition)
         => IsOnOffParameter(definition) || IsPrimaryTypeParameter(definition);
-
-    private static IReadOnlyList<ParameterOption> SortParameterOptions(IReadOnlyList<ParameterOption> options)
-        => options
-            .OrderBy(option => option.Label, StringComparer.CurrentCultureIgnoreCase)
-            .ThenBy(option => option.Value)
-            .ToArray();
 
     private static IReadOnlyList<ParameterOption> FilterParameterOptions(
         ParameterDefinition definition,
         IReadOnlyList<ParameterOption> options)
     {
+        // Keep the definition order. The option arrays follow the hardware/manual display order.
         if (definition.Id == "fx1.type")
         {
             return options
@@ -2405,7 +2413,7 @@ public partial class MainWindow : Window
         {
             var comboBox = new ComboBox
             {
-                ItemsSource = SortParameterOptions(FilterParameterOptions(state.Definition, options)),
+                ItemsSource = FilterParameterOptions(state.Definition, options),
                 DisplayMemberPath = nameof(ParameterOption.Label),
                 SelectedValuePath = nameof(ParameterOption.Value),
                 SelectedValue = state.Value,

@@ -9,7 +9,7 @@ GT-001 Editor focuses on the everyday patch workflow: select a patch, edit the t
 
 ## Status
 
-Version 1.0.0 has been validated against real GT-001 hardware. It sends MIDI SysEx write messages to your device, so use WRITE deliberately.
+The v1.0.1 UI-fix release is built on the hardware-validated v1.0.0 baseline. The editor sends MIDI SysEx write messages to your device, so use WRITE deliberately.
 
 Working areas:
 

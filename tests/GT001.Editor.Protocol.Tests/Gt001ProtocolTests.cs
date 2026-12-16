@@ -124,6 +124,20 @@ public sealed class Gt001ProtocolTests
     }
 
     [Fact]
+    public void OptionListsRetainHardwareDisplayOrder()
+    {
+        var compressorTypes = TemporaryPatchParameters.All.Single(p => p.Id == "comp.type");
+        var middleFrequencies = TemporaryPatchParameters.All.Single(p => p.Id == "eq.lowMidFreq");
+
+        Assert.Equal(
+            ["BOSS COMP", "HI-BAND", "LIGHT", "D-COMP", "ORANGE", "FAT", "MILD", "STEREO COMP"],
+            compressorTypes.Options!.Select(option => option.Label));
+        Assert.Equal(
+            Enumerable.Range(0, 28),
+            middleFrequencies.Options!.Select(option => option.Value));
+    }
+
+    [Fact]
     public void DecodesModeledParametersInsideTemporaryPatchBlock()
     {
         var payload = new byte[TemporaryPatchParameters.GetModeledTemporaryPatchRequestSize().ToLinearValue()];
